@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalAI Contract Intelligence Cloud Console</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">▲</div>
+                <div class="logo-text">
+                    <h2>LegalAI</h2>
+                    <span>Contract Cloud</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="tab-dashboard" id="btn-dashboard">
+                    <span class="btn-icon">📊</span> Operational Dashboard
+                </button>
+                <button class="nav-btn" data-target="tab-ai-analyzer" id="btn-analyzer">
+                    <span class="btn-icon">🧠</span> AI Contract Analyzer
+                </button>
+                <button class="nav-btn" data-target="tab-clm-board" id="btn-clm">
+                    <span class="btn-icon">📋</span> CLM Workflow Board
+                </button>
+                <button class="nav-btn" data-target="tab-failover" id="btn-failover">
+                    <span class="btn-icon">🌐</span> DR & Failover Route
+                </button>
+                <button class="nav-btn" data-target="tab-calculator" id="btn-calculator">
+                    <span class="btn-icon">💰</span> AWS Cost Calculator
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="role-selector-wrap">
+                    <label for="role-select">Active Role:</label>
+                    <select id="role-select" class="role-select">
+                        <option value="Employee">Employee (Read/Upload)</option>
+                        <option value="Legal Manager">Legal Manager (Review/Approve)</option>
+                        <option value="Admin" selected>Admin (Full Access & DR)</option>
+                    </select>
+                </div>
+                <div class="status-badge">
+                    <span class="pulse-green"></span> AWS Cloud Connected
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Window Area -->
+        <main class="main-content">
+            
+            <!-- Header bar -->
+            <header class="main-header">
+                <div class="header-info">
+                    <h1 id="page-title">Operational Dashboard</h1>
+                    <p id="page-desc">Real-time infrastructure performance, business metrics, and SLA status.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="region-badge">
+                        <span class="flag-icon">🇮🇳</span> Active Region: <strong id="current-active-region">ap-south-1 (Mumbai)</strong>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TAB 1: OPERATIONAL & BUSINESS DASHBOARD -->
+            <section id="tab-dashboard" class="tab-panel active">
+                <!-- Grid of stats cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-val" id="kpi-active-contracts">142</div>
+                        <div class="stat-label">Active Contracts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-val" id="kpi-pending-approvals">18</div>
+                        <div class="stat-label">Pending Approvals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-val" id="kpi-avg-risk">24%</div>
+                        <div class="stat-label">Average Risk Index</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-val" id="kpi-sla">99.98%</div>
+                        <div class="stat-label">SLA Compliance</div>
+                    </div>
+                </div>
+
+                <!-- Two-column charts layout -->
+                <div class="dashboard-grid">
+                    <!-- Column 1: Server and Cloud Performance -->
+                    <div class="dashboard-card">
+                        <h3>Infrastructure Performance (Simulated Live)</h3>
+                        <div class="metrics-container">
+                            <div class="metric-progress-group">
+                                <div class="metric-label-row">
+                                    <span>EC2 CPU Utilization</span>
+                                    <span id="metric-cpu-val">42%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="metric-cpu-bar" style="width: 42%;"></div>
+                                </div>
+                            </div>
+                            <div class="metric-progress-group">
+                                <div class="metric-label-row">
+                                    <span>EC2 RAM Consumption</span>
+                                    <span id="metric-ram-val">68%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="metric-ram-bar" style="width: 68%;"></div>
+                                </div>
+                            </div>
+                            <div class="metric-progress-group">
+                                <div class="metric-label-row">
+                                    <span>EBS Storage Used</span>
+                                    <span id="metric-disk-val">18.4 GB / 30 GB</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="metric-disk-bar" style="width: 61%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="live-logs-console">
+                            <div class="console-header">System Log Ingest (cron / daemon)</div>
+                            <div class="console-body" id="system-logs-body">
+                                <div>[2026-06-21 11:34:00] [SYSTEM] cron job 'monitor.sh' executed. System healthy.</div>
+                                <div>[2026-06-21 11:30:00] [APACHE/NGINX] Traffic routed successfully to application server container.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Business & Legal Analytics -->
+                    <div class="dashboard-card">
+                        <h3>Business & SLA KPIs</h3>
+                        <div class="business-analytics">
+                            <div class="chart-mockup">
+                                <div class="chart-bar-group">
+                                    <div class="bar-fill" style="height: 85%;"></div>
+                                    <span class="bar-label">NDA</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="bar-fill" style="height: 45%;"></div>
+                                    <span class="bar-label">SaaS</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="bar-fill" style="height: 60%;"></div>
+                                    <span class="bar-label">Vendor</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="bar-fill" style="height: 30%;"></div>
+                                    <span class="bar-label">Employment</span>
+                                </div>
+                            </div>
+                            <div class="chart-title">Avg Contract Approval Time (Hours by Type)</div>
+                            <div class="risk-distribution">
+                                <h4>Risk Score Distribution</h4>
+                                <div class="risk-indicator-row">
+                                    <div class="risk-indicator low" style="width: 65%;">65% Low Risk</div>
+                                    <div class="risk-indicator med" style="width: 25%;">25% Medium Risk</div>
+                                    <div class="risk-indicator high" style="width: 10%;">10% High Risk</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: AI CONTRACT ANALYZER -->
+            <section id="tab-ai-analyzer" class="tab-panel">
+                <div class="analyzer-layout">
+                    <div class="input-panel">
+                        <h3>Select Template or Paste Contract Text</h3>
+                        <div class="template-selector-row">
+                            <button class="template-btn" id="btn-tpl-nda">Sample NDA</button>
+                            <button class="template-btn" id="btn-tpl-saas">Sample SaaS Agreement</button>
+                            <button class="template-btn" id="btn-tpl-employment">Sample Employment Agreement</button>
+                        </div>
+                        <textarea id="contract-input" placeholder="Paste your legal contract text here..."></textarea>
+                        <button class="action-btn-primary" id="btn-analyze-contract">🧠 Run AI Analysis</button>
+                    </div>
+
+                    <div class="result-panel">
+                        <h3>Analysis Output Report</h3>
+                        <div id="analyzer-idle-state" class="result-placeholder">
+                            <div class="placeholder-icon">🔍</div>
+                            <p>Upload a file or choose a template to extract clauses and evaluate risk scores using LegalAI NLP rules.</p>
+                        </div>
+                        <div id="analyzer-result-state" class="result-data-area" style="display: none;">
+                            <div class="result-header-row">
+                                <div class="score-box">
+                                    <div class="score-num" id="ai-risk-score">0</div>
+                                    <div class="score-txt">Risk Index</div>
+                                </div>
+                                <div class="metadata-box">
+                                    <p><strong>Detected Type:</strong> <span id="ai-detected-type">-</span></p>
+                                    <p><strong>Confidence:</strong> <span id="ai-confidence">98% (Local Rule engine)</span></p>
+                                    <p><strong>Renewal Warning:</strong> <span id="ai-renewal-alert">None</span></p>
+                                </div>
+                            </div>
+                            
+                            <h4>Extracted Clauses & Clause Integrity</h4>
+                            <div class="clauses-list" id="ai-clauses-list">
+                                <!-- Dynamically loaded clauses -->
+                            </div>
+                            
+                            <div class="critical-warnings-box" id="ai-warnings-box">
+                                <!-- Warnings about missing clauses -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: CLM KANBAN BOARD -->
+            <section id="tab-clm-board" class="tab-panel">
+                <div class="clm-board-header">
+                    <div class="clm-actions">
+                        <input type="text" id="new-contract-title" placeholder="Contract Name">
+                        <button class="action-btn-primary" id="btn-create-contract">＋ New Contract</button>
+                    </div>
+                </div>
+                <div class="clm-kanban">
+                    <div class="kanban-col" data-status="Draft">
+                        <div class="col-header">Draft <span class="badge" id="badge-draft">0</span></div>
+                        <div class="kanban-cards" id="cards-draft"></div>
+                    </div>
+                    <div class="kanban-col" data-status="Review">
+                        <div class="col-header">Review <span class="badge" id="badge-review">0</span></div>
+                        <div class="kanban-cards" id="cards-review"></div>
+                    </div>
+                    <div class="kanban-col" data-status="Negotiation">
+                        <div class="col-header">Negotiation <span class="badge" id="badge-negotiation">0</span></div>
+                        <div class="kanban-cards" id="cards-negotiation"></div>
+                    </div>
+                    <div class="kanban-col" data-status="Approval">
+                        <div class="col-header">Approval <span class="badge" id="badge-approval">0</span></div>
+                        <div class="kanban-cards" id="cards-approval"></div>
+                    </div>
+                    <div class="kanban-col" data-status="Signed">
+                        <div class="col-header">Signed <span class="badge" id="badge-signed">0</span></div>
+                        <div class="kanban-cards" id="cards-signed"></div>
+                    </div>
+                    <div class="kanban-col" data-status="Archived">
+                        <div class="col-header">Archived <span class="badge" id="badge-archived">0</span></div>
+                        <div class="kanban-cards" id="cards-archived"></div>
+                    </div>
+                </div>
+                <div class="audit-trail-container">
+                    <h3>Database Audit Log (Simulating schema.sql audit_logs table)</h3>
+                    <div class="audit-log-table-wrap">
+                        <table class="audit-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Operator</th>
+                                    <th>Action Log</th>
+                                    <th>Resource Type</th>
+                                    <th>IP Address</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-log-body">
+                                <!-- Dynamic logs -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: DISASTER RECOVERY & ROUTE 53 SIMULATOR -->
+            <section id="tab-failover" class="tab-panel">
+                <div class="failover-container">
+                    <div class="failover-panel">
+                        <h3>Active-Passive Cross-Region Infrastructure</h3>
+                        <div class="region-diagram">
+                            <!-- Primary Region Box -->
+                            <div class="region-node active" id="node-primary">
+                                <div class="node-header">
+                                    <span class="status-dot"></span>
+                                    <span>Primary Region: ap-south-1 (Mumbai)</span>
+                                </div>
+                                <div class="node-services">
+                                    <div class="service-item">🕸️ Load Balancer (ALB)</div>
+                                    <div class="service-item">📦 Docker App Server (EC2)</div>
+                                    <div class="service-item">🗄️ Database Master (RDS)</div>
+                                </div>
+                            </div>
+                            
+                            <!-- DNS Health Checker Router -->
+                            <div class="dns-router-node">
+                                <div class="dns-icon">🌐</div>
+                                <div class="dns-label">AWS Route 53 DNS Failover</div>
+                                <div class="dns-arrow" id="dns-arrow-to-primary">➡️ Active Route</div>
+                                <div class="dns-arrow standby" id="dns-arrow-to-backup">⬇️ Standby</div>
+                            </div>
+                            
+                            <!-- Backup Region Box -->
+                            <div class="region-node standby" id="node-backup">
+                                <div class="node-header">
+                                    <span class="status-dot"></span>
+                                    <span>DR Region: ap-southeast-1 (Singapore)</span>
+                                </div>
+                                <div class="node-services">
+                                    <div class="service-item">🕸️ Load Balancer (ALB)</div>
+                                    <div class="service-item">📦 Docker Standby App (EC2)</div>
+                                    <div class="service-item">🗄️ Database Read Replica (RDS)</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="failover-actions-card">
+                            <h4>Simulation Controls</h4>
+                            <p>Test your disaster recovery setup. Injecting a primary region failure will route DNS traffic to Singapore and promote the read replica. Ensure you have Admin privileges.</p>
+                            <div class="button-row">
+                                <button class="action-btn-danger" id="btn-simulate-fail">💥 Inject Primary Outage</button>
+                                <button class="action-btn-primary" id="btn-restore-region" disabled>🔄 Restore Primary Region</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="failover-log-panel">
+                        <h3>SLA & DR Metric Dashboard</h3>
+                        <div class="dr-stats">
+                            <div class="dr-stat-box">
+                                <div class="dr-num" id="dr-val-rpo">24 Hours</div>
+                                <div class="dr-label">Current RPO Target</div>
+                            </div>
+                            <div class="dr-stat-box">
+                                <div class="dr-num" id="dr-val-rto">2 Hours</div>
+                                <div class="dr-label">Current RTO Target</div>
+                            </div>
+                            <div class="dr-stat-box">
+                                <div class="dr-num" id="dr-val-actual-rto">0s</div>
+                                <div class="dr-label">Actual Recovery Time</div>
+                            </div>
+                        </div>
+                        <div class="dr-events-console">
+                            <div class="console-header">Failover & Cross-Region Sync Logs</div>
+                            <div class="console-body" id="dr-logs-body">
+                                <div>[2026-06-21 00:00:00] [REPLICATION] RDS Database snapshot generated. Replicating ap-south-1 -> ap-southeast-1.</div>
+                                <div>[2026-06-21 00:05:00] [REPLICATION] S3 Contract file upload replica sync completed successfully.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: INTERACTIVE AWS COSTING CALCULATOR -->
+            <section id="tab-calculator" class="tab-panel">
+                <div class="calculator-layout">
+                    <div class="calc-inputs-panel">
+                        <h3>AWS Architecture Sizing Parameters</h3>
+                        
+                        <div class="calc-row">
+                            <label>Compute Tiers (EC2 Web/App VM):</label>
+                            <select id="calc-compute-type">
+                                <option value="free">Free Tier (1x t3.micro - $0.00)</option>
+                                <option value="dev">Small Business (2x t3.small - $30.00/mo)</option>
+                                <option value="prod" selected>Enterprise High Availability (4x t3.medium - $82.00/mo)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="calc-row">
+                            <label>Database Layer (RDS MySQL):</label>
+                            <select id="calc-db-type">
+                                <option value="free">Free Tier (1x db.t3.micro Single-AZ - $0.00)</option>
+                                <option value="single">Single-AZ Production (1x db.t3.medium - $50.00/mo)</option>
+                                <option value="multi" selected>Multi-AZ + Cross-Region Replica (2x db.t3.medium - $150.00/mo)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="calc-row">
+                            <label>NAT Gateways (Private Subnet Routing):</label>
+                            <select id="calc-nat-type">
+                                <option value="none">None (Direct IGW / Public Subnet - $0.00)</option>
+                                <option value="single">Single Region (1x NAT Gateway - $32.50/mo)</option>
+                                <option value="multi" selected>Multi-Region Redundant (2x NAT Gateways - $65.00/mo)</option>
+                            </select>
+                        </div>
+
+                        <div class="calc-row">
+                            <label>Active Deployment Regions:</label>
+                            <div class="checkbox-group">
+                                <label><input type="radio" name="calc-regions" value="1"> Single Region (Mumbai)</label>
+                                <label><input type="radio" name="calc-regions" value="2" checked> Multi-Region Failover (Mumbai + Singapore)</label>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-slider-group">
+                            <div class="slider-header">
+                                <span>Storage Volume (EBS + RDS + S3):</span>
+                                <span id="calc-storage-val">150 GB</span>
+                            </div>
+                            <input type="range" id="calc-storage-slider" min="10" max="2000" step="10" value="150">
+                        </div>
+
+                        <div class="calc-slider-group">
+                            <div class="slider-header">
+                                <span>Monthly Outbound Bandwidth:</span>
+                                <span id="calc-bandwidth-val">500 GB</span>
+                            </div>
+                            <input type="range" id="calc-bandwidth-slider" min="1" max="5000" step="50" value="500">
+                        </div>
+                    </div>
+
+                    <div class="calc-output-panel">
+                        <h3>TCO (Total Cost of Ownership) Summary</h3>
+                        <div class="cost-bill-box">
+                            <div class="monthly-price-title">Estimated Monthly Cost</div>
+                            <div class="monthly-price-value" id="calc-total-cost">$312.00</div>
+                            <div class="price-billing-cycle">USD / billed monthly</div>
+                        </div>
+                        
+                        <div class="bill-breakdown">
+                            <h4>Bill Itemization</h4>
+                            <div class="bill-item">
+                                <span>Compute (EC2):</span>
+                                <span id="bill-item-compute">$82.00</span>
+                            </div>
+                            <div class="bill-item">
+                                <span>Database (RDS):</span>
+                                <span id="bill-item-db">$150.00</span>
+                            </div>
+                            <div class="bill-item">
+                                <span>Storage & Snapshots:</span>
+                                <span id="bill-item-storage">$21.00</span>
+                            </div>
+                            <div class="bill-item">
+                                <span>Gateways & Networking:</span>
+                                <span id="bill-item-networking">$65.00</span>
+                            </div>
+                            <div class="bill-item">
+                                <span>Outbound Data Transfer:</span>
+                                <span id="bill-item-bandwidth">$4.00</span>
+                            </div>
+                        </div>
+
+                        <div class="cost-optimizations">
+                            <h4>TCO Recommendations to Eliminate Cost:</h4>
+                            <ul class="optimizations-list">
+                                <li>💡 <strong>Free Tier Eligible Setup:</strong> Select Free Tier compute and database options to reduce cost to $0.00.</li>
+                                <li>💡 <strong>Disable NAT Gateways:</strong> Use public subnets for non-production environments to save $32.50 - $65.00 per month.</li>
+                                <li>💡 <strong>Stop Standby Instances:</strong> Shut down standby EC2 and replica DBs when not testing.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

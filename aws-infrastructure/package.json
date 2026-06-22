@@ -1,0 +1,10 @@
+{
+  "name": "legalai-backend",
+  "version": "1.0.0",
+  "description": "LegalAI Contract Intelligence Cloud Backend Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}
